@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Hard Thing</title>
+  <meta name="description" content="A daily invitation to make the world a little brighter. One small act of kindness, presence, or courage. Together.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="One Hard Thing">
+  <meta property="og:description" content="Small acts, big ripples. Join the movement.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FDFBF7;
+      --bg-warm: #F8F4ED;
+      --surface: #FFFFFF;
+      --border: #E8E4DC;
+      --text: #2C2C2C;
+      --text-soft: #6B6B6B;
+      --text-muted: #9B9B9B;
+      --accent: #0D7377;
+      --accent-soft: rgba(13, 115, 119, 0.08);
+      --accent-hover: #0A5D60;
+      --warm: #C4956A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .wordmark {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 4rem;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-text {
+      font-size: 1.125rem;
+      color: var(--text-soft);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    /* Signup */
+    .signup {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .signup-form {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.875rem;
+    }
+
+    .signup-input {
+      flex: 1;
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .signup-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .signup-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .signup-btn {
+      padding: 1rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .signup-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .signup-btn:active {
+      transform: scale(0.97);
+    }
+
+    .signup-note {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .signup-success {
+      display: none;
+      padding: 1.25rem;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .signup-success.show {
+      display: block;
+    }
+
+    .signup-form.hidden {
+      display: none;
+    }
+
+    .signup-note.hidden {
+      display: none;
+    }
+
+    /* Quote */
+    .quote-section {
+      background: var(--bg);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .quote {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .quote blockquote {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .quote cite {
+      font-style: normal;
+      font-size: 0.8125rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .socials a:hover {
+      border-color: var(--text-soft);
+      color: var(--text);
+    }
+
+    .socials svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Responsive */
+    @media (max-width: 540px) {
+      .signup-form {
+        flex-direction: column;
+      }
+
+      .signup-btn {
+        width: 100%;
+      }
+
+      .value-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="wordmark">One Hard Thing</div>
+    </header>
+
+    <main class="hero">
+      <h1>Small acts,<br><em>big ripples</em></h1>
+
+      <p class="hero-text">
+        Every day, thousands of people do one small, hard thing. Together.
+        A kind word. A moment of presence. A tiny act of courage.
+        This is how we make the world a little brighter.
+      </p>
+
+      <div class="signup">
+        <form
+          class="signup-form"
+          id="signupForm"
+          action="https://formspree.io/f/mqekeago"
+          method="POST"
+        >
+          <input
+            type="email"
+            class="signup-input"
+            id="emailInput"
+            name="email"
+            placeholder="Your email"
+            required
+            autocomplete="email"
+          >
+          <button type="submit" class="signup-btn">Join the waitlist</button>
+        </form>
+        <p class="signup-note" id="signupNote">No spam, ever.</p>
+        <div class="signup-success" id="signupSuccess">
+          You're in. We'll be in touch soon.
+        </div>
+      </div>
+    </main>
+
+    <section class="quote-section">
+      <div class="quote">
+        <blockquote>"Sometimes it takes only one act of kindness and caring to change a person's life."</blockquote>
+        <cite>Jackie Chan</cite>
+      </div>
+    </section>
+
+    <footer>
+      <div class="socials">
+        <a href="https://www.instagram.com/onehardthingapp/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://www.tiktok.com/@onehardthingapp" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </a>
+        <a href="https://x.com/onehardthingapp" target="_blank" rel="noopener" aria-label="X">
+          <svg viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </div>
+      <p>&copy; 2025 One Hard Thing</p>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const note = document.getElementById('signupNote');
+    const success = document.getElementById('signupSuccess');
+    const btn = form.querySelector('.signup-btn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      btn.textContent = 'Joining...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          form.classList.add('hidden');
+          note.classList.add('hidden');
+          success.classList.add('show');
+          localStorage.setItem('waitlist_signed_up', 'true');
+        } else {
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+        }
+      } catch (error) {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    });
+
+    // Check if already signed up
+    if (localStorage.getItem('waitlist_signed_up') === 'true') {
+      form.classList.add('hidden');
+      note.classList.add('hidden');
+      success.classList.add('show');
+      success.textContent = "You're already on the list!";
+    }
+  </script>
+</body>
+</html>
